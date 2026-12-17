@@ -1,6 +1,6 @@
 # Snakemake BED Chromosome Sorter
 
-A reproducible [Snakemake](https://snakemake.readthedocs.io/) workflow that automates splitting gzipped BED files by a custom chromosome list, sorting genomic intervals numerically in parallel per chromosome, and merging the results into a single BED file.
+An automated [Snakemake](https://snakemake.readthedocs.io/) workflow that splits gzipped BED files by a custom chromosome list, sorts genomic intervals numerically in parallel per chromosome, and merges the results into a single BED file.
 
 ## How It Works
 
@@ -15,13 +15,15 @@ A reproducible [Snakemake](https://snakemake.readthedocs.io/) workflow that auto
 ├── test_smk_workflow.smk   # Snakemake workflow definition
 ├── split_bed_file.py       # Streams input BED/GZ records into per-chromosome files
 ├── selection.tsv           # Ordered list of target chromosomes (one per line)
+├── toy_a.bed.gz            # Subsampled toy BED input A
+├── toy_b.bed.gz            # Subsampled toy BED input B
 └── README.md
 ```
 
 ## Requirements
 
 * Linux / WSL with `bash`, `zcat`, `sort`, `cat`, `python3`, and `snakemake`
-* Input `.bed.gz` files (provided at runtime via `--config`; not included in this submission) and a `selection.tsv` file defining target chromosomes and order
+* A `selection.tsv` file defining target chromosomes and order, plus input `.bed.gz` files (the included `toy_a.bed.gz` and `toy_b.bed.gz` files or your own `.bed.gz` datasets passed via `--config`)
 
 ## Usage
 
@@ -29,14 +31,14 @@ A reproducible [Snakemake](https://snakemake.readthedocs.io/) workflow that auto
 Preview the workflow DAG and planned jobs without executing any steps:
 
 ```bash
-snakemake -s test_smk_workflow.smk -n --cores 4 --config files='["sample_a.bed.gz", "sample_b.bed.gz"]'
+snakemake -s test_smk_workflow.smk -n --cores 4 --config files='["toy_a.bed.gz", "toy_b.bed.gz"]'
 ```
 
 ### 2. Run the Workflow
 Generate `results/custom_sorted.bed` and automatically remove temporary intermediate files:
 
 ```bash
-snakemake -s test_smk_workflow.smk --cores 4 --config files='["sample_a.bed.gz", "sample_b.bed.gz"]'
+snakemake -s test_smk_workflow.smk --cores 4 --config files='["toy_a.bed.gz", "toy_b.bed.gz"]'
 ```
 
 ### Optional: Compress the Output with `gzip`
